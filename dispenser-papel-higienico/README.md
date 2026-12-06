@@ -13,10 +13,9 @@ Proporções baseadas no "Tissue box with twist lock lid" (corpo Ø125,6 × 112 
 | corpo_v3_ondas.stl | Corpo com 64 listras curvas |
 | corpo_v3_ripas.stl | Corpo com 28 ripas retangulares de canto vivo |
 | tampa_v7.stl | Tampa com aba serrilhada, virada para impressão. Serve nos três corpos |
-| montagem_v7.stl | Conjunto fechado com o corpo em ondas, só para visualização |
-| vistas/ | Vistas do corpo, da tampa e da montagem |
+| vistas/ | Vistas 3D da tampa v7 e da montagem fechada (corpo em ondas) |
 
-A chave de pega para a tampa está na pasta `chave-tampa-dispenser`.
+A chave de pega para a tampa está na pasta `chave-tampa-dispenser`. O conjunto fechado para visualização sai com `PARTE="montagem"` no OpenSCAD.
 
 ## Medidas
 
