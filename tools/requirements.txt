@@ -1,0 +1,7 @@
+trimesh>=4
+numpy
+matplotlib
+pyyaml
+shapely>=2
+rtree
+fast-simplification

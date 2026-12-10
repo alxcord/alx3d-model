@@ -1,0 +1,30 @@
+# Especificação do dispenser de papel higiênico (validada por tools/alx3d.py)
+nome: Dispenser de papel higiênico
+descricao: Porta-rolo cilíndrico de puxar pelo centro, com tampa de rosca embutida e aba serrilhada.
+scad: dispenser_v7.scad
+perfil: kobra-s1-v2
+parede_minima: 1.6        # mm, mais exigente que o padrão do perfil
+
+# Cada parte é renderizada com os parâmetros -D indicados.
+# Medidas: tipo largura_x, largura_y, altura_z, volume_cm3,
+# diametro_externo ou diametro_interno (estes dois na altura z, a partir da mesa).
+partes:
+  - nome: corpo-ripas
+    scad: dispenser_v8.scad   # v8 corrige a aresta não-manifold do corpo
+    stl: corpo_v8_ripas.stl
+    parametros: {PARTE: corpo, ACABAMENTO: ripas}
+    corpos: 1
+    medidas:
+      - {nome: Diâmetro externo (ripas), tipo: largura_x, esperado: 131.6, tolerancia: 0.5}
+      - {nome: Altura do corpo, tipo: altura_z, esperado: 116.4, tolerancia: 0.3}
+      - {nome: Cavidade do rolo, tipo: diametro_interno, z: 50, esperado: 118, tolerancia: 0.3}
+
+  - nome: tampa
+    scad: dispenser_v8.scad   # tampa_v7.stl publicado tinha 168 lascas de volume zero
+    stl: tampa_v8.stl
+    parametros: {PARTE: tampa}
+    corpos: 1
+    medidas:
+      - {nome: Diâmetro da aba, tipo: largura_x, esperado: 128, tolerancia: 0.3}
+      - {nome: Altura da tampa, tipo: altura_z, esperado: 13.5, tolerancia: 0.2}
+      - {nome: Rosca macho, tipo: diametro_externo, z: 8, esperado: 121.2, tolerancia: 0.3}
