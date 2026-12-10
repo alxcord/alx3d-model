@@ -1,0 +1,33 @@
+# Gerado por tools/luminaria.py a partir de sol.png
+nome: Luminária sol
+descricao: Caixa com LED pontual; o estêncil de trás projeta a imagem com 400 mm de largura na parede.
+scad: luminaria_sol_v1.scad
+perfil: kobra-s1-v2
+
+partes:
+  - nome: corpo
+    stl: luminaria_sol_corpo_v1.stl
+    parametros: {PARTE: corpo}
+    corpos: 1
+    # Recortes cônicos (seguem os raios do LED) avançam um pouco por camada
+    # perto da borda; tolerado estimado pelo contorno do estêncil.
+    balanco_area_max_mm2: 300
+    medidas:
+      - {nome: Largura da caixa, tipo: largura_x, esperado: 119, tolerancia: 0.2}
+      - {nome: Altura da caixa, tipo: largura_y, esperado: 119, tolerancia: 0.2}
+      - {nome: Profundidade, tipo: altura_z, esperado: 48.2, tolerancia: 0.2}
+
+  - nome: tampa
+    stl: luminaria_sol_tampa_v1.stl
+    parametros: {PARTE: tampa}
+    corpos: 1
+    medidas:
+      - {nome: Largura da tampa, tipo: largura_x, esperado: 119, tolerancia: 0.2}
+      - {nome: Altura com suporte do LED, tipo: altura_z, esperado: 10.4, tolerancia: 0.2}
+
+  - nome: espacador
+    stl: luminaria_sol_espacador_v1.stl
+    parametros: {PARTE: espacador}
+    corpos: 1
+    medidas:
+      - {nome: Comprimento, tipo: altura_z, esperado: 85, tolerancia: 0.2}

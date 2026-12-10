@@ -308,11 +308,13 @@ def checar_partes(mesh, esperados):
     return [r1, r2]
 
 
-def checar_balancos(camadas, perfil):
+def checar_balancos(camadas, perfil, limite=None):
     """
     Balanço sem apoio: a parte de cada camada que não está sobre a camada
     de baixo, aceitando o avanço permitido pelo ângulo máximo do perfil.
     Reprova se a área somada passar do tolerado (pontes curtas entram aqui).
+    O tolerado vem do perfil, ou da parte quando o spec traz
+    balanco_area_max_mm2 (ex.: chanfros finos que a validação não distingue).
     """
     ang = np.radians(perfil["balanco_max_graus"])
     passo = camadas[1][0] - camadas[0][0] if len(camadas) > 1 else 0.2
@@ -327,7 +329,8 @@ def checar_balancos(camadas, perfil):
         area += a
         if a > pior:
             pior, pior_z = a, z
-    limite = perfil["balanco_area_max_mm2"]
+    if limite is None:
+        limite = perfil["balanco_area_max_mm2"]
     detalhe = "%.1f mm² além de %d°" % (area, perfil["balanco_max_graus"])
     if pior_z is not None:
         detalhe += ", pior camada em z=%.1f (%.1f mm²)" % (pior_z, pior)
@@ -343,7 +346,7 @@ def validar(mesh, parte, spec, perfil):
     camadas = fatiar(mesh, perfil.get("camada", 0.2))
     res.append(checar_paredes(camadas, minimo, perfil.get("bico", 0.4)))
     res += checar_partes(mesh, parte.get("corpos", 1))
-    res.append(checar_balancos(camadas, perfil))
+    res.append(checar_balancos(camadas, perfil, parte.get("balanco_area_max_mm2")))
     return res
 
 

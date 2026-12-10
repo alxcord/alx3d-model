@@ -34,8 +34,30 @@ As checagens de parede e balanço fatiam a peça (camada do perfil) em vez de ol
 
 ## spec.yaml
 
-Veja `utilidades/dispenser-papel-higienico/spec.yaml`. Campos: `nome`, `descricao`, `scad`, `perfil`, `parede_minima` (opcional) e `partes`. Cada parte tem `nome`, `stl`, `scad` (opcional), `parametros` (passados ao OpenSCAD com `-D`), `corpos` e `medidas`. Tipos de medida: `largura_x`, `largura_y`, `altura_z`, `volume_cm3`, `diametro_externo` e `diametro_interno` (estes dois com `z`, a altura do corte a partir da mesa).
+Veja `utilidades/dispenser-papel-higienico/spec.yaml`. Campos: `nome`, `descricao`, `scad`, `perfil`, `parede_minima` (opcional) e `partes`. Cada parte tem `nome`, `stl`, `scad` (opcional), `parametros` (passados ao OpenSCAD com `-D`), `corpos`, `medidas` e, opcional, `balanco_area_max_mm2` (troca o tolerado do perfil só nessa parte, com o motivo comentado no spec). Tipos de medida: `largura_x`, `largura_y`, `altura_z`, `volume_cm3`, `diametro_externo` e `diametro_interno` (estes dois com `z`, a altura do corte a partir da mesa).
 
 ## Perfil da impressora
 
 `perfis/kobra-s1-v2.yaml` guarda a mesa, o bico, a camada, a parede mínima, o limite de balanço e as folgas (justo, deslizante, rosca, articulação print-in-place). Ajuste conforme medir peças impressas.
+
+## luminaria.py: luminária que projeta uma imagem
+
+`python tools/luminaria.py imagem.png --nome fenix --largura 400`
+
+Recebe uma imagem (figura escura em fundo claro ou transparente) e cria a pasta `decoracao/luminaria-<nome>/` com o `.scad`, o `spec.yaml`, o README, os STLs validados pelo `alx3d.py` e `vistas/simulacao_parede.png`. A peça é uma caixa afastada da parede com um LED pontual dentro; o estêncil de trás projeta a imagem ampliada na parede. O Python só converte a imagem em contornos e calcula as medidas; a modelagem é o `tools/luminaria/modelo.scad`, preenchido pelo script.
+
+| Opção | Efeito |
+|---|---|
+| `--largura` | Largura do desenho na parede, mm (padrão 400) |
+| `--inverter` | A luz passa pelo claro em vez do escuro |
+| `--limiar` | Limite claro/escuro, 0 a 1 (padrão 0,5) |
+| `--centro-da-tela` | LED no centro da imagem, não no centro da figura |
+| `--d-led` | Ponta do LED até o estêncil, mm (padrão 30; maior = mais nítido e caixa maior) |
+| `--angulo-led` | Abertura do LED, graus (padrão 120); o afastamento é calculado por ela |
+| `--afastamento` | Força o afastamento da parede, mm |
+| `--led-fonte` | Tamanho da fonte de luz, mm, para estimar o borrão (padrão 1,5) |
+| `--ponte`, `--furo-min` | Largura das pontes e menor recorte no estêncil, mm (1,2 e 0,8) |
+| `--versao` | Sufixo dos arquivos (padrão v1; nova versão = arquivo novo) |
+| `--sem-render` | Só escreve `.scad`, spec e README |
+
+O script cria pontes radiais nas ilhas (miolos que cairiam do estêncil), aumenta a caixa até as torres de fixação não taparem o desenho, avisa quando o desenho pede mais abertura que o LED, quando muito dele fica escondido atrás da caixa e quando a borda fica borrada. A simulação segue o raio de cada ponto da parede até o LED pelo STL real. Exemplos em `tools/luminaria/exemplos/`.

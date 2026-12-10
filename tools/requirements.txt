@@ -5,3 +5,4 @@ pyyaml
 shapely>=2
 rtree
 fast-simplification
+scipy                # trimesh precisa dele para contar corpos (split)
