@@ -1,0 +1,27 @@
+# Perfil da impressora Anycubic Kobra S1 V2.
+# Ajuste os valores conforme medir peças impressas.
+# L = lido em especificação/medição, E = estimado.
+
+nome: Anycubic Kobra S1 V2
+
+# Volume de impressão em mm (Kobra S1: 250 x 250 x 250, E para a V2)
+mesa:
+  x: 250
+  y: 250
+  z: 250
+  margem: 2          # E: borda da mesa que evitamos usar, em mm
+
+bico: 0.4            # diâmetro do bico, mm
+camada: 0.2          # altura de camada padrão, mm
+
+# Limites usados na validação
+parede_minima: 1.2   # E: abaixo disso a parede fica frágil (3 linhas de 0,4)
+balanco_max_graus: 45      # E: inclinação máxima a partir da vertical sem suporte
+balanco_area_max_mm2: 50   # E: área de balanço tolerada (pontes curtas, chanfros)
+
+# Folgas por lado (radial), em mm. Calibrar na Fase 2.
+folgas:
+  justo: 0.15              # E: encaixe por pressão
+  deslizante: 0.25         # E: encaixe que desliza à mão
+  rosca: 0.3               # E: rosca impressa (dispenser usa 0,3)
+  articulacao_pip: 0.35    # E: articulação print-in-place (dobradiças, pasta de cartões)
