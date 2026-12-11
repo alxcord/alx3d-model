@@ -1,10 +1,10 @@
 # Relatório: Luminária sol
 
-Gerado em 2026-12-11 00:40 com o perfil Anycubic Kobra S1 V2. Resultado geral: **APROVADO**.
+Gerado em 2026-12-11 01:35 com o perfil Anycubic Kobra S1 V2. Resultado geral: **APROVADO**.
 
 ## corpo (`luminaria_sol_corpo_v1.stl`)
 
-19236 triângulos, 119.0 × 119.0 × 48.2 mm, render em 9 s. Vistas em `vistas/luminaria_sol_corpo_v1/`.
+19236 triângulos, 119.0 × 119.0 × 48.2 mm, render em 10 s. Vistas em `vistas/luminaria_sol_corpo_v1/`.
 
 | Item | Resultado | Detalhe |
 |---|---|---|

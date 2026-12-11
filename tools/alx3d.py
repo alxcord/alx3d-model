@@ -263,13 +263,16 @@ def fatiar(mesh, passo):
     return camadas
 
 
-def checar_paredes(camadas, minimo, bico):
+def checar_paredes(camadas, minimo, bico, ignorar=None):
     """
     Paredes finas, camada a camada: faz uma abertura morfológica
     (encolhe meia parede mínima e expande de volta). O que some é mais
     fino que o mínimo. Pedaços menores que minimo² mm² são ignorados,
-    porque são quinas, serrilhas e detalhes, não paredes.
+    porque são quinas, serrilhas e detalhes, não paredes. A parte pode
+    trocar esse limite com parede_ignorar_mm2 (ex.: pontas de fendas de viés).
     """
+    if ignorar is None:
+        ignorar = minimo ** 2
     r = minimo / 2
     pior_area, pior_z, n_camadas = 0.0, None, 0
     for z, geo in camadas:
@@ -277,7 +280,7 @@ def checar_paredes(camadas, minimo, bico):
             continue
         fino = geo.difference(geo.buffer(-r).buffer(r + 0.01))
         pedacos = getattr(fino, "geoms", [fino])
-        area = sum(p.area for p in pedacos if p.area >= minimo ** 2)
+        area = sum(p.area for p in pedacos if p.area >= ignorar)
         if area > 0:
             n_camadas += 1
             if area > pior_area:
@@ -344,7 +347,8 @@ def validar(mesh, parte, spec, perfil):
     res = [checar_malha(mesh), checar_mesa(mesh, perfil)]
     res += checar_medidas(mesh, parte.get("medidas"))
     camadas = fatiar(mesh, perfil.get("camada", 0.2))
-    res.append(checar_paredes(camadas, minimo, perfil.get("bico", 0.4)))
+    res.append(checar_paredes(camadas, minimo, perfil.get("bico", 0.4),
+                              parte.get("parede_ignorar_mm2")))
     res += checar_partes(mesh, parte.get("corpos", 1))
     res.append(checar_balancos(camadas, perfil, parte.get("balanco_area_max_mm2")))
     return res

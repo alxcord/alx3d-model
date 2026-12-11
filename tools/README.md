@@ -34,7 +34,7 @@ As checagens de parede e balanço fatiam a peça (camada do perfil) em vez de ol
 
 ## spec.yaml
 
-Veja `utilidades/dispenser-papel-higienico/spec.yaml`. Campos: `nome`, `descricao`, `scad`, `perfil`, `parede_minima` (opcional) e `partes`. Cada parte tem `nome`, `stl`, `scad` (opcional), `parametros` (passados ao OpenSCAD com `-D`), `corpos`, `medidas` e, opcional, `balanco_area_max_mm2` (troca o tolerado do perfil só nessa parte, com o motivo comentado no spec). Tipos de medida: `largura_x`, `largura_y`, `altura_z`, `volume_cm3`, `diametro_externo` e `diametro_interno` (estes dois com `z`, a altura do corte a partir da mesa).
+Veja `utilidades/dispenser-papel-higienico/spec.yaml`. Campos: `nome`, `descricao`, `scad`, `perfil`, `parede_minima` (opcional) e `partes`. Cada parte tem `nome`, `stl`, `scad` (opcional), `parametros` (passados ao OpenSCAD com `-D`), `corpos`, `medidas` e, opcionais, `balanco_area_max_mm2` e `parede_ignorar_mm2` (trocam o tolerado do perfil só nessa parte, com o motivo comentado no spec). Tipos de medida: `largura_x`, `largura_y`, `altura_z`, `volume_cm3`, `diametro_externo` e `diametro_interno` (estes dois com `z`, a altura do corte a partir da mesa).
 
 ## Perfil da impressora
 
@@ -61,3 +61,9 @@ Recebe uma imagem (figura escura em fundo claro ou transparente) e cria a pasta 
 | `--sem-render` | Só escreve `.scad`, spec e README |
 
 O script cria pontes radiais nas ilhas (miolos que cairiam do estêncil), aumenta a caixa até as torres de fixação não taparem o desenho, avisa quando o desenho pede mais abertura que o LED, quando muito dele fica escondido atrás da caixa e quando a borda fica borrada. A simulação segue o raio de cada ponto da parede até o LED pelo STL real. Exemplos em `tools/luminaria/exemplos/`.
+
+## luminaria_figura.py: figura que projeta um desenho em volta
+
+`python tools/luminaria_figura.py --figura anjo.png --desenho asas.png --nome anjo --largura-figura 100 --largura 400`
+
+Segundo modo, no estilo das luminárias de anjo e coruja: a peça é a própria figura, presa à parede, com um LED de 5 mm dentro virado para a parede. A luz só sai pelas fendas da lateral (a saia) e projeta o desenho em volta da figura; os furos claros dentro da silhueta viram vazados na frente, que brilham. O `tools/luminaria/modelo_figura.scad` corta a saia com o cone que vai do desenho na parede até o LED, o que dá a projeção exata para qualquer silhueta e qualquer desenho. O script escolhe onde pôr os 2 postes com buraco de fechadura (nas direções com menos desenho), alarga as faixas escuras para sobrar material entre fendas, tira as direções em que o raio passaria rente à saia e simula a luz pelo STL. Opções principais: `--led-x`/`--led-y` (posição do LED na figura), `--desenho-x`/`--desenho-y`, `--centro-da-tela`, `--prof` (45 mm) e `--h-led` (28 mm). Exemplo em `decoracao/luminaria-guardia/`.
