@@ -1,0 +1,21 @@
+# Gerado por tools/luminaria_figura.py
+nome: Luminária guardia
+descricao: Figura presa à parede com LED interno; as fendas da lateral projetam o desenho em volta dela.
+scad: luminaria_guardia_v1.scad
+perfil: kobra-s1-v2
+partes:
+  - nome: figura
+    stl: luminaria_guardia_v1.stl
+    parametros: {PARTE: figura}
+    corpos: 1
+    # Impressa com a frente na mesa: o topo das fendas da lateral e o lábio
+    # do buraco de fechadura dos postes são pontes curtas.
+    balanco_area_max_mm2: 400
+    # As fendas atravessam a saia de viés (seguem os raios rasantes do LED):
+    # nas pontas de cada fenda o corte deixa cunhas finas de até ~3 mm² por
+    # camada, que são o chanfro da borda da fenda e não paredes soltas.
+    parede_ignorar_mm2: 4
+    medidas:
+      - {nome: Largura da figura, tipo: largura_x, esperado: 100.0, tolerancia: 0.5}
+      - {nome: Altura da figura, tipo: largura_y, esperado: 193.0, tolerancia: 0.5}
+      - {nome: Profundidade, tipo: altura_z, esperado: 45, tolerancia: 0.2}
