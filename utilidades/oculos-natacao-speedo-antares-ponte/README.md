@@ -1,11 +1,11 @@
-# Ponte nasal de óculos de natação Speedo
+# Ponte nasal de óculos de natação Speedo Antares
 
 Peça de reposição: placa central, duas hastes e duas barras por lado (dois ajustes de largura).
 
 | Arquivo | Conteúdo |
 |---|---|
-| oculos-natacao-speedo-ponte.scad | Modelo OpenSCAD |
-| oculos-natacao-speedo-ponte.stl | Malha para o fatiador |
+| oculos-natacao-speedo-antares-ponte.scad | Modelo OpenSCAD |
+| oculos-natacao-speedo-antares-ponte.stl | Malha para o fatiador |
 | vistas/ | Renders (prancha.png reúne todos) |
 
 | Medida (mm) | Valor | Origem |
@@ -25,4 +25,4 @@ L = lida no paquímetro. E = estimada pelas fotos.
 Deitada como está no STL, sem suporte. TPU 95A, camada 0,16 mm, 4 perímetros, 100% de preenchimento, brim de 3 mm. TPU pelo carretel externo, fora do ACE Pro.
 
 ## Ajustes
-Os parâmetros ficam no topo do oculos-natacao-speedo-ponte.scad.
+Os parâmetros ficam no topo do oculos-natacao-speedo-antares-ponte.scad.
